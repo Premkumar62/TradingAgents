@@ -1,0 +1,31 @@
+[project]
+name = "tradingagents-py"
+version = "1.0.0"
+description = "Simplified Python multi-agent financial research & trading desk framework built with LangGraph, LangChain, Ollama, Langfuse, SQLite, and Pydantic."
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "langgraph>=0.2.50",
+    "langgraph-checkpoint-sqlite>=2.0.0",
+    "langchain-core>=0.3.20",
+    "langchain-ollama>=0.2.0",
+    "langfuse>=3.0.0",
+    "yfinance>=0.2.50",
+    "pandas>=2.1",
+    "numpy>=1.26",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+openai = ["langchain-openai>=0.2.0"]
+google = ["langchain-google-genai>=2.0.0"]
+anthropic = ["langchain-anthropic>=0.3.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+tradingagents-py = "main:cli"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
